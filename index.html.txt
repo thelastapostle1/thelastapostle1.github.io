@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Apostle</title>
+<meta name="claude:search" content="Site web d'un ministère chrétien francophone appelé The Last Apostle, en noir et or lumineux. Une page unique pour téléphone avec la photo du prédicateur, une parole mise en valeur entre de grands guillemets dorés, un bandeau de versets bibliques qui défile, un verset qui change chaque heure, les publications de la page Facebook et les liens vers les réseaux. Genre : site vitrine d'église ou de ministère.">
+<meta name="description" content="The Last Apostle : un ministère chrétien qui annonce l'Évangile authentique de Jésus-Christ, au-delà de la religion.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@1,700;1,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== COULEURS DU SITE : change-les ici, tout le site suit ===== */
+:root{
+  color-scheme:dark;
+  --noir:#050505;
+  --noir2:#0e0c08;
+  --or:#e8b84a;        /* or lumineux */
+  --or-clair:#ffe08a;
+  --or-fonce:#a8761c;
+  --blanc:#fbf7ee;
+  --gris:#b9b2a2;
+  --degrade-or:linear-gradient(180deg,#fff3c4 0%,#f2c75a 45%,#b8801f 100%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--noir);color:var(--blanc);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h2{font:700 clamp(28px,6vw,44px)/1.1 Cinzel,Georgia,serif;margin:0 0 .5em;background:var(--degrade-or);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.or{color:var(--or)}
+
+/* ===== EN-TÊTE ===== */
+header{position:sticky;top:0;z-index:10;background:#050505e8;backdrop-filter:blur(8px);border-bottom:1px solid #e8b84a40}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;flex-wrap:wrap}
+.marque{font:700 19px Cinzel,serif;text-decoration:none;letter-spacing:1px;background:var(--degrade-or);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;color:var(--gris)}
+nav a:hover,nav a:focus-visible{color:var(--or-clair)}
+@media (max-width:520px){nav{gap:12px}nav a{font-size:14px}}
+
+/* ===== ACCUEIL : photo + parole ===== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#2a1d06 0%,var(--noir) 60%)}
+.rayons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:40px}
+.texte{padding-bottom:56px}
+.ministere{font:700 15px Cinzel,serif;letter-spacing:3px;color:var(--or);margin-bottom:14px}
+.parole{position:relative;margin:0;padding:34px 0 10px;font:italic 800 clamp(30px,5.6vw,54px)/1.15 "Playfair Display",Georgia,serif;color:var(--blanc);text-shadow:0 2px 18px #000}
+.parole b{color:var(--or-clair);text-shadow:0 0 22px #e8b84a99}
+.guillemet{font:800 120px/1 "Playfair Display",serif;color:var(--or);text-shadow:0 0 24px #e8b84aaa;position:absolute;left:-6px;top:-20px}
+.bandeau{display:inline-block;margin-top:22px;padding:12px 26px 12px 22px;background:linear-gradient(90deg,#b8801f,#f2c75a 40%,#ffe08a 60%,#b8801f);color:#1a1205;font:700 clamp(15px,2.6vw,20px)/1.2 Cinzel,serif;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);box-shadow:0 0 30px #e8b84a55}
+.boutons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--or)}
+.btn.plein{background:var(--degrade-or);color:#1a1205;border-color:transparent;box-shadow:0 0 24px #e8b84a55}
+.btn.vide{color:var(--or-clair)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.15);outline:none;box-shadow:0 0 30px #e8b84a88}
+.photo{position:relative;align-self:end}
+.photo img{display:block;width:100%;max-width:520px;margin-left:auto;height:auto;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+@media (max-width:800px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:16px;gap:0}
+  .photo{order:-1}
+  .photo img{max-width:420px;margin:0 auto}
+  .texte{margin-top:-70px;padding-bottom:44px;position:relative}
+}
+
+/* ===== VERSETS QUI DÉFILENT ===== */
+.defile{border-block:1px solid #e8b84a66;background:linear-gradient(90deg,#0e0c08,#1d1505,#0e0c08);overflow:hidden;padding:14px 0}
+.piste{display:flex;width:max-content;animation:defile 240s linear infinite}
+.defile:hover .piste{animation-play-state:paused}
+.piste span{white-space:nowrap;padding:0 28px;font-size:16px;color:var(--blanc)}
+.piste span b{color:var(--or);font-weight:700}
+.piste span::before{content:"✦";color:var(--or);margin-right:28px}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.defile{overflow-x:auto}}
+
+/* ===== VERSET DE L'HEURE ===== */
+section{padding:64px 0}
+.heure{text-align:center}
+.carte-verset{position:relative;max-width:860px;margin:0 auto;padding:46px 28px 34px;border:1px solid #e8b84a66;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#2a1d06 0%,var(--noir2) 70%);box-shadow:0 0 60px #e8b84a22}
+.carte-verset .guillemet{left:50%;transform:translateX(-50%);top:-44px;font-size:110px}
+#verset-texte{font:italic 700 clamp(24px,4.2vw,36px)/1.3 "Playfair Display",serif;margin:0 0 16px}
+#verset-ref{font:700 16px Cinzel,serif;color:var(--or);letter-spacing:1px}
+.petit{font-size:14px;color:var(--gris);margin:18px 0 0}
+
+/* ===== LE MINISTÈRE ===== */
+.apropos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.apropos .grand{font:italic 700 clamp(24px,3.6vw,32px)/1.3 "Playfair Display",serif}
+.apropos p{color:#e4ddcc}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:34px;grid-column:1/-1}
+.carte{background:var(--noir2);border:1px solid #e8b84a40;border-radius:18px;padding:24px}
+.carte h3{font:700 21px Cinzel,serif;color:var(--or-clair);margin:0 0 8px}
+.carte p{color:var(--gris);margin:0}
+.carte .ou{display:block;margin-top:12px;font-weight:700;font-size:14px;color:var(--or)}
+@media (max-width:760px){.apropos .wrap{grid-template-columns:1fr;gap:10px}}
+
+/* ===== PUBLICATIONS FACEBOOK ===== */
+.publications{background:linear-gradient(#050505,#0e0c08)}
+#fb{max-width:520px;margin:24px auto 0;border-radius:16px;overflow:hidden;border:1px solid #e8b84a40;background:#fff}
+#fb iframe{display:block;width:100%;border:0}
+#fb.vide{background:var(--noir2);color:var(--gris);padding:28px;text-align:center}
+
+/* ===== RÉSEAUX ===== */
+.reseaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:24px}
+.reseau{display:flex;align-items:center;gap:14px;min-height:66px;padding:12px 18px;border-radius:14px;border:1px solid #e8b84a55;background:var(--noir2);text-decoration:none;font-weight:700}
+.reseau small{display:block;font-weight:400;color:var(--gris);font-size:13px}
+.reseau svg{width:28px;height:28px;flex:none;fill:var(--or)}
+.reseau:hover,.reseau:focus-visible{border-color:var(--or-clair);box-shadow:0 0 22px #e8b84a44;outline:none}
+
+/* ===== CONTACT ===== */
+.contact{background:radial-gradient(ellipse at 50% 0%,#2a1d06 0%,var(--noir) 65%);text-align:center}
+.contact .boutons{justify-content:center}
+.courriel{display:inline-block;margin-top:6px;font:700 clamp(18px,4.4vw,24px) "Source Sans 3",sans-serif;color:var(--or-clair);text-decoration:none;border-bottom:2px solid #e8b84a66;overflow-wrap:anywhere}
+.courriel:hover,.courriel:focus-visible{border-color:var(--or-clair);outline:none}
+.tel{display:block;margin-top:22px;color:var(--gris);font-size:16px}
+
+/* ===== PIED DE PAGE ===== */
+footer{border-top:1px solid #e8b84a40;padding:34px 0;font-size:15px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--or)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marque" href="#accueil">The Last Apostle</a>
+    <nav aria-label="Menu">
+      <a href="#verset">Verset</a>
+      <a href="#apropos">Le ministère</a>
+      <a href="#publications">Publications</a>
+      <a href="#suivre">Nous suivre</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ACCUEIL ===== -->
+  <div class="hero" id="accueil">
+    <!-- Rayons de lumière dorée en arrière-plan -->
+    <svg class="rayons" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="lueur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="trait" x1="0" x2="1"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#e8b84a" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#trait)" filter="url(#lueur)">
+        <path d="M-50 620C250 520 520 700 820 560S1150 380 1260 420" stroke-width="3"/>
+        <path d="M-50 680C300 600 560 760 880 640S1180 480 1260 500" stroke-width="1.5" opacity=".7"/>
+        <path d="M600 -40C700 160 860 240 1260 220" stroke-width="2" opacity=".6"/>
+        <path d="M-40 140C220 90 380 200 560 120" stroke-width="1.5" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="texte">
+        <div class="ministere">THE LAST APOSTLE</div>
+        <p class="parole"><span class="guillemet" aria-hidden="true">“</span>Annoncer l'Évangile <b>authentique</b> de <b>Jésus-Christ</b>, au-delà de la <b>religion</b>.</p>
+        <div class="bandeau">Apôtre Wendpagninde Adrien Kere</div>
+        <div class="boutons">
+          <a class="btn plein" href="#suivre">Suivre le ministère</a>
+          <a class="btn vide" href="#publications">Voir les publications</a>
+        </div>
+      </div>
+      <div class="photo">
+        <!-- Ta photo : le fichier photo.jpg doit être à côté de index.html -->
+        <img src="photo.jpg" width="900" height="1075" alt="Apôtre Wendpagninde Adrien Kere">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VERSETS QUI DÉFILENT (remplis automatiquement depuis la liste en bas) ===== -->
+  <div class="defile" aria-label="Versets bibliques">
+    <div class="piste" id="piste"></div>
+  </div>
+
+  <!-- ===== VERSET DE L'HEURE ===== -->
+  <section class="heure" id="verset">
+    <div class="wrap">
+      <h2>Le verset de l'heure</h2>
+      <div class="carte-verset">
+        <span class="guillemet" aria-hidden="true">“</span>
+        <p id="verset-texte">Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.</p>
+        <div id="verset-ref">Jean 3.16</div>
+      </div>
+      <p class="petit">Un nouveau verset s'affiche chaque heure. Bible Louis Segond 1910.</p>
+    </div>
+  </section>
+
+  <!-- ===== LE MINISTÈRE ===== -->
+  <section class="apropos" id="apropos" style="padding-top:0">
+    <div class="wrap">
+      <div>
+        <h2>Le ministère</h2>
+        <p class="grand">Revenir à Jésus-Christ lui-même, <span class="or">pas à une religion.</span></p>
+      </div>
+      <div>
+        <p>The Last Apostle est un ministère chrétien interdénominationnel. Il s'adresse à tous les chrétiens francophones et à tous ceux qui veulent suivre Jésus, quelle que soit leur église.</p>
+        <p>Notre désir : retirer ce que la religion a déformé et annoncer l'Évangile tel qu'il est, pour amener chacun à une vraie rencontre avec Dieu, à la foi et à un cœur changé.</p>
+        <p>Chaque message est tiré de la Bible et raconté simplement, pour que chacun puisse lire, comprendre et répondre à Dieu dans son propre cœur.</p>
+      </div>
+      <div class="cartes">
+        <div class="carte">
+          <h3>Une histoire chaque jour</h3>
+          <p>Du lundi au dimanche, une histoire de la Bible racontée de façon vivante et touchante.</p>
+          <span class="ou">Sur Facebook et WhatsApp</span>
+        </div>
+        <div class="carte">
+          <h3>Des messages en images</h3>
+          <p>Des paroles fortes en carrousels, faciles à lire et à partager autour de vous.</p>
+          <span class="ou">Sur TikTok et Instagram</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MES PUBLICATIONS (page Facebook) ===== -->
+  <section class="publications" id="publications">
+    <div class="wrap" style="text-align:center">
+      <h2>Mes publications</h2>
+      <p style="color:var(--gris)">Les derniers messages publiés sur la page Facebook The Last Apostle.</p>
+      <div id="fb" class="vide">Les publications de la page Facebook s'afficheront ici.</div>
+    </div>
+  </section>
+
+  <!-- ===== RÉSEAUX ===== -->
+  <section id="suivre">
+    <div class="wrap">
+      <h2>Nous suivre</h2>
+      <p>Rejoignez la communauté et recevez chaque jour une parole de la Bible.</p>
+      <div class="reseaux">
+        <a class="reseau" href="https://www.facebook.com/share/1EFL4n6em3/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-1 .5-1.5 1.5-1.5H17V1h-3c-3 0-4 2-4 4.5V8H7v3.5h3V23h4V11.5h3l.5-3.5z"/></svg><span>Facebook<small>The Last Apostle</small></span></a>
+        <a class="reseau" href="https://whatsapp.com/channel/0029VbDuFAA2Jl890X6IT42r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Chaîne WhatsApp<small>Une parole chaque jour</small></span></a>
+        <a class="reseau" href="https://www.tiktok.com/@the.last.apostle4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.5 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.5 1.4V6.7a4.6 4.6 0 0 1-4.5-4.7z"/></svg><span>TikTok<small>@the.last.apostle4</small></span></a>
+        <a class="reseau" href="https://www.instagram.com/the.lastapostle/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 1.8A3.2 3.2 0 0 0 3.8 7v10A3.2 3.2 0 0 0 7 20.2h10a3.2 3.2 0 0 0 3.2-3.2V7A3.2 3.2 0 0 0 17 3.8z"/></svg><span>Instagram<small>@the.lastapostle</small></span></a>
+      </div>
+    </div>
+  </section>
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Pour une question, une prière ou une invitation, écrivez-nous.</p>
+      <a class="courriel" href="mailto:thelastapostle1@gmail.com">thelastapostle1@gmail.com</a>
+      <span class="tel">Téléphone et WhatsApp : <b class="or">+226 71 48 24 19</b></span>
+      <div class="boutons">
+        <a class="btn plein" href="https://wa.me/22671482419" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <a class="btn vide" href="tel:+22671482419">Appeler</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Last Apostle · Apôtre Wendpagninde Adrien Kere</span>
+    <b>#TheLastApostle</b>
+  </div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   1) ADRESSE DE TA PAGE FACEBOOK
+   Remplace le texte entre guillemets par l'adresse complète de ta page,
+   par exemple "https://www.facebook.com/nomdetapage"
+   ===================================================================== */
+const PAGE_FACEBOOK = "https://www.facebook.com/apostlekere";
+
+/* =====================================================================
+   2) LISTE DES VERSETS (Louis Segond 1910)
+   Pour en ajouter un : copie une ligne, change le texte et la référence.
+   ===================================================================== */
+const VERSETS = [
+  ["Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.","Jean 3.16"],
+  ["Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.","Jean 14.6"],
+  ["Vous connaîtrez la vérité, et la vérité vous affranchira.","Jean 8.32"],
+  ["Si donc le Fils vous affranchit, vous serez réellement libres.","Jean 8.36"],
+  ["Le voleur ne vient que pour dérober, égorger et détruire; moi, je suis venu afin que les brebis aient la vie, et qu'elles soient dans l'abondance.","Jean 10.10"],
+  ["Je suis la résurrection et la vie. Celui qui croit en moi vivra, quand même il serait mort.","Jean 11.25"],
+  ["Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.","Jean 15.5"],
+  ["Mais à tous ceux qui l'ont reçue, à ceux qui croient en son nom, elle a donné le pouvoir de devenir enfants de Dieu.","Jean 1.12"],
+  ["Je ne mettrai pas dehors celui qui vient à moi.","Jean 6.37"],
+  ["Je vous ai dit ces choses, afin que vous ayez la paix en moi. Vous aurez des tribulations dans le monde; mais prenez courage, j'ai vaincu le monde.","Jean 16.33"],
+  ["Dieu est Esprit, et il faut que ceux qui l'adorent l'adorent en esprit et en vérité.","Jean 4.24"],
+  ["Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.","Matthieu 11.28"],
+  ["Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus.","Matthieu 6.33"],
+  ["Heureux ceux qui ont le cœur pur, car ils verront Dieu!","Matthieu 5.8"],
+  ["Repentez-vous, car le royaume des cieux est proche.","Matthieu 4.17"],
+  ["Et voici, je suis avec vous tous les jours, jusqu'à la fin du monde.","Matthieu 28.20"],
+  ["Demandez, et l'on vous donnera; cherchez, et vous trouverez; frappez, et l'on vous ouvrira.","Matthieu 7.7"],
+  ["Ce peuple m'honore des lèvres, mais son cœur est éloigné de moi.","Matthieu 15.8"],
+  ["Et que servirait-il à un homme de gagner tout le monde, s'il perdait son âme?","Matthieu 16.26"],
+  ["Tout est possible à celui qui croit.","Marc 9.23"],
+  ["Car le Fils de l'homme est venu chercher et sauver ce qui était perdu.","Luc 19.10"],
+  ["Car rien n'est impossible à Dieu.","Luc 1.37"],
+  ["Il n'y a de salut en aucun autre; car il n'y a sous le ciel aucun autre nom qui ait été donné parmi les hommes, par lequel nous devions être sauvés.","Actes 4.12"],
+  ["Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.","Romains 8.28"],
+  ["Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ.","Romains 8.1"],
+  ["Si Dieu est pour nous, qui sera contre nous?","Romains 8.31"],
+  ["Mais Dieu prouve son amour envers nous, en ce que, lorsque nous étions encore des pécheurs, Christ est mort pour nous.","Romains 5.8"],
+  ["Car le salaire du péché, c'est la mort; mais le don gratuit de Dieu, c'est la vie éternelle en Jésus-Christ notre Seigneur.","Romains 6.23"],
+  ["Si tu confesses de ta bouche le Seigneur Jésus, et si tu crois dans ton cœur que Dieu l'a ressuscité des morts, tu seras sauvé.","Romains 10.9"],
+  ["Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence, afin que vous discerniez quelle est la volonté de Dieu, ce qui est bon, agréable et parfait.","Romains 12.2"],
+  ["Car tous ont péché et sont privés de la gloire de Dieu.","Romains 3.23"],
+  ["Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées; voici, toutes choses sont devenues nouvelles.","2 Corinthiens 5.17"],
+  ["Ma grâce te suffit, car ma puissance s'accomplit dans la faiblesse.","2 Corinthiens 12.9"],
+  ["J'ai été crucifié avec Christ; et si je vis, ce n'est plus moi qui vis, c'est Christ qui vit en moi.","Galates 2.20"],
+  ["C'est pour la liberté que Christ nous a affranchis. Demeurez donc fermes, et ne vous laissez pas mettre de nouveau sous le joug de la servitude.","Galates 5.1"],
+  ["Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu.","Éphésiens 2.8"],
+  ["Je puis tout par celui qui me fortifie.","Philippiens 4.13"],
+  ["Ne vous inquiétez de rien; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces.","Philippiens 4.6"],
+  ["Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ.","Philippiens 1.6"],
+  ["Car ce n'est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d'amour et de sagesse.","2 Timothée 1.7"],
+  ["Or sans la foi il est impossible de lui être agréable; car il faut que celui qui s'approche de Dieu croie que Dieu existe, et qu'il est le rémunérateur de ceux qui le cherchent.","Hébreux 11.6"],
+  ["Jésus-Christ est le même hier, aujourd'hui, et éternellement.","Hébreux 13.8"],
+  ["Approchez-vous de Dieu, et il s'approchera de vous.","Jacques 4.8"],
+  ["Déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous.","1 Pierre 5.7"],
+  ["Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner, et pour nous purifier de toute iniquité.","1 Jean 1.9"],
+  ["Celui qui n'aime pas n'a pas connu Dieu, car Dieu est amour.","1 Jean 4.8"],
+  ["La crainte n'est pas dans l'amour, mais l'amour parfait bannit la crainte.","1 Jean 4.18"],
+  ["Voici, je me tiens à la porte, et je frappe. Si quelqu'un entend ma voix et ouvre la porte, j'entrerai chez lui, je souperai avec lui, et lui avec moi.","Apocalypse 3.20"],
+  ["L'Éternel est mon berger: je ne manquerai de rien.","Psaume 23.1"],
+  ["Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse.","Psaume 46.2"],
+  ["O Dieu! crée en moi un cœur pur, renouvelle en moi un esprit bien disposé.","Psaume 51.12"],
+  ["Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.","Psaume 119.105"],
+  ["L'Éternel est ma lumière et mon salut: de qui aurais-je crainte? L'Éternel est le soutien de ma vie: de qui aurais-je peur?","Psaume 27.1"],
+  ["L'Éternel est près de ceux qui ont le cœur brisé, et il sauve ceux qui ont l'esprit dans l'abattement.","Psaume 34.19"],
+  ["Recommande ton sort à l'Éternel, mets en lui ta confiance, et il agira.","Psaume 37.5"],
+  ["Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse.","Proverbes 3.5"],
+  ["Ne crains rien, car je suis avec toi; ne promène pas des regards inquiets, car je suis ton Dieu; je te fortifie, je viens à ton secours, je te soutiens de ma droite triomphante.","Ésaïe 41.10"],
+  ["Mais ceux qui se confient en l'Éternel renouvellent leur force. Ils prennent le vol comme les aigles; ils courent, et ne se lassent point, ils marchent, et ne se fatiguent point.","Ésaïe 40.31"],
+  ["Mais il était blessé pour nos péchés, brisé pour nos iniquités; le châtiment qui nous donne la paix est tombé sur lui, et c'est par ses meurtrissures que nous sommes guéris.","Ésaïe 53.5"],
+  ["Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance.","Jérémie 29.11"],
+  ["Invoque-moi, et je te répondrai; je t'annoncerai de grandes choses, des choses cachées, que tu ne connais pas.","Jérémie 33.3"],
+  ["Fortifie-toi et prends courage. Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.","Josué 1.9"],
+  ["Les bontés de l'Éternel ne sont pas épuisées, ses compassions ne sont pas à leur terme; elles se renouvellent chaque matin. Oh! que ta fidélité est grande!","Lamentations 3.22-23"],
+  ["Ce n'est ni par la puissance ni par la force, mais c'est par mon esprit, dit l'Éternel des armées.","Zacharie 4.6"]
+];
+
+/* ----- Verset de l'heure : le même pour tous les visiteurs, change chaque heure ----- */
+function versetDeLHeure(){
+  const n = Math.floor(Date.now() / 3600000) % VERSETS.length;
+  document.getElementById("verset-texte").textContent = VERSETS[n][0];
+  document.getElementById("verset-ref").textContent = VERSETS[n][1];
+}
+versetDeLHeure();
+setInterval(versetDeLHeure, 60000);
+
+/* ----- Bandeau qui défile : 12 versets, qui changent chaque jour ----- */
+const jour = Math.floor(Date.now() / 86400000);
+const choix = [];
+for (let i = 0; i < 12; i++) choix.push(VERSETS[(jour * 12 + i) % VERSETS.length]);
+const piste = document.getElementById("piste");
+const bloc = choix.map(v => {
+  const s = document.createElement("span");
+  s.textContent = v[0] + " ";
+  const b = document.createElement("b");
+  b.textContent = v[1];
+  s.appendChild(b);
+  return s;
+});
+bloc.forEach(s => piste.appendChild(s));
+bloc.forEach(s => piste.appendChild(s.cloneNode(true)));
+
+/* ----- Publications Facebook (module gratuit de Facebook) ----- */
+const fb = document.getElementById("fb");
+if (PAGE_FACEBOOK.startsWith("https://www.facebook.com/") || PAGE_FACEBOOK.startsWith("https://facebook.com/")) {
+  const largeur = Math.min(500, Math.max(280, fb.clientWidth || 340));
+  const f = document.createElement("iframe");
+  f.title = "Publications de la page Facebook The Last Apostle";
+  f.height = 700;
+  f.loading = "lazy";
+  f.setAttribute("allow", "encrypted-media");
+  f.src = "https://www.facebook.com/plugins/page.php?href=" + encodeURIComponent(PAGE_FACEBOOK) +
+          "&tabs=timeline&width=" + largeur + "&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false";
+  fb.className = "";
+  fb.textContent = "";
+  fb.appendChild(f);
+}
+}
+</script>
+</body>
+</html>
